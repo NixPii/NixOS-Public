@@ -2,12 +2,11 @@
   config,
   lib,
   pkgs,
+  nixpkgs-stable,
   ...
-}:
-let
+}: let
   cfg = config.nixpii.system.hardware.vr;
-in
-{
+in {
   options.nixpii.system.hardware.vr = {
     meta.enable = lib.mkEnableOption ''
       Should we enable Meta Quest 2/3/3S VR support?
@@ -23,6 +22,7 @@ in
         highPriority = true;
         steam.enable = true;
         steam.importOXRRuntimes = true;
+        package = nixpkgs-stable.wivrn;
       };
 
       environment.systemPackages = [

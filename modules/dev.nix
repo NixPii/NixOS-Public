@@ -3,14 +3,11 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.nixpii.system;
-in
-{
+in {
   options.nixpii.system = {
     dev = {
-
       alcom.enable = lib.mkEnableOption ''
         Enable Unity & Alcom together
       '';
@@ -36,24 +33,43 @@ in
         '';
       };
 
+      emacs = {
+        enable = lib.mkEnableOption "Enable Emacs";
+        config = lib.mkOption {
+          type = lib.mkOption {
+            type = lib.types.nullOr (
+              lib.types.enum [
+                "full"
+                "minimal"
+              ]
+            );
+          };
+          example = "full";
+
+          description = ''
+            https://gist.github.com/NicholasLYang/bbe399ce49aa05ec0c225884e87c4efd
+            TODO: Actually write stuff here 
+          '';
+        };
+      };
+
       yazi.enable = lib.mkEnableOption "Enable Yazi";
 
       lazygit.enable = lib.mkEnableOption "Enable lazygit";
-
     };
-
   };
 
   config = lib.mkMerge [
-
     {
       assertions = [
-
         {
           assertion = !(cfg.dev.alcom.enable && cfg.dev.unity.enable);
           message = "You cannot enable both 'nixpii.system.dev.alcom' and 'nixpii.system.dev.unity' simultaneously.";
         }
-
+        {
+          assertion = !(cfg.dev.emacs.enable);
+          message = "This actually does nothing yet";
+        }
       ];
     }
 
@@ -65,10 +81,10 @@ in
       programs.neovim.enable = true;
     })
 
-    (lib.mkIf (cfg.dev.alcom.enable) { })
+    (lib.mkIf (cfg.dev.alcom.enable) {})
 
     (lib.mkIf (cfg.dev.unity.enable) {
-      environment.systemPackages = [ pkgs.unityhub ];
+      environment.systemPackages = [pkgs.unityhub];
     })
 
     (lib.mkIf (cfg.dev.yazi.enable) {
@@ -78,6 +94,5 @@ in
     (lib.mkIf (cfg.dev.lazygit.enable) {
       programs.lazygit.enable = true;
     })
-
   ];
 }
