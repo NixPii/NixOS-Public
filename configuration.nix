@@ -5,8 +5,7 @@
   inputs,
   pkgs,
   ...
-}:
-{
+}: {
   nixpii.system = {
     # ============================================================
     # DEVELOPMENT TOOLS
@@ -21,6 +20,13 @@
 
       # Neovim configuration
       nvim = "full";
+
+      # Emacs config
+      emacs = {
+        enable = true;
+        config = "full";
+        gui = true;
+      };
 
       # ----------------------------------------------------------
       # ARTIFICIAL INTELLIGENCE

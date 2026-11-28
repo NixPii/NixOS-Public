@@ -4,8 +4,7 @@
   pkgs,
   inputs,
   ...
-}:
-{
+}: {
   home.username = "nixpii";
   home.homeDirectory = "/home/nixpii";
   home.stateVersion = "26.05";
@@ -22,6 +21,7 @@
     ./home/theming.nix
     ./home/home-packages.nix
     ./modules/imports/alcom.nix
+    ./modules/imports/emacs.nix
     "${inputs.private}/home_private.nix"
   ];
 
@@ -234,18 +234,17 @@
     enable = true;
   };
 
-  xdg.configFile."openvr/openvrpaths.vrpath".text =
-    let
-      steam = "${config.xdg.dataHome}/Steam";
-    in
+  xdg.configFile."openvr/openvrpaths.vrpath".text = let
+    steam = "${config.xdg.dataHome}/Steam";
+  in
     builtins.toJSON {
       version = 1;
       jsonid = "vrpathreg";
 
       external_drivers = null;
-      config = [ "${steam}/config" ];
+      config = ["${steam}/config"];
 
-      log = [ "${steam}/logs" ];
+      log = ["${steam}/logs"];
 
       runtime = [
         "${pkgs.opencomposite}/lib/opencomposite"

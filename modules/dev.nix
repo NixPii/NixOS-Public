@@ -36,20 +36,25 @@ in {
       emacs = {
         enable = lib.mkEnableOption "Enable Emacs";
         config = lib.mkOption {
-          type = lib.mkOption {
-            type = lib.types.nullOr (
-              lib.types.enum [
-                "full"
-                "minimal"
-              ]
-            );
-          };
+          type = lib.types.nullOr (
+            lib.types.enum [
+              "full"
+              "minimal"
+            ]
+          );
           example = "full";
+          default = null;
 
           description = ''
             https://gist.github.com/NicholasLYang/bbe399ce49aa05ec0c225884e87c4efd
             TODO: Actually write stuff here 
           '';
+        };
+        gui = lib.mkOption {
+          default = false;
+          example = true;
+          description = "Enable the GUI version of Emacs included in this config";
+          type = lib.types.bool;
         };
       };
 
@@ -65,10 +70,6 @@ in {
         {
           assertion = !(cfg.dev.alcom.enable && cfg.dev.unity.enable);
           message = "You cannot enable both 'nixpii.system.dev.alcom' and 'nixpii.system.dev.unity' simultaneously.";
-        }
-        {
-          assertion = !(cfg.dev.emacs.enable);
-          message = "This actually does nothing yet";
         }
       ];
     }

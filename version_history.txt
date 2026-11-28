@@ -1,3 +1,9 @@
+V2.1.0 "eMac-s? Emacs!" 
+- Added new experimental Emacs config 
+- Fixed patches with Libratbag-git (09c03fc5ed) 
+- Bumped flake 
+- Experimenting with Fish 
+
 V2.0.0 "New Bee-ginings"  (Latest Stable)
 - Introduced new gaming module 
   ├── **Steam**
