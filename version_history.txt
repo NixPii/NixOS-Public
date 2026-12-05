@@ -1,4 +1,14 @@
-V2.1.0 "eMac-s? Emacs!" 
+T2.1.5 "Axolotl": 
+- Updated Flake inputs (Zokor -> Axolotl) 
+   ├─Yarara is now considered "old" instead of stable
+   ├─Zokor is now considered stable 
+   └─Check out https://en.wikipedia.org/wiki/NixOS for more information.
+- Secure boot support enabled for VMs 
+- Modified enviroment variables for a specific fix 
+- Added dependency for catimg, it should not work as intended
+- Corrected naming convention 
+
+T2.1.0 "eMac-s? Emacs!" 
 - Added new experimental Emacs config 
 - Fixed patches with Libratbag-git (09c03fc5ed) 
 - Bumped flake 

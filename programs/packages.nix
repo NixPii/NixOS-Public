@@ -2,8 +2,7 @@
   pkgs,
   inputs,
   ...
-}:
-{
+}: {
   nixpkgs.config.allowUnfree = true;
 
   programs.nh = {
@@ -29,6 +28,7 @@
   services.tumbler.enable = true;
 
   environment.systemPackages = with pkgs; [
+    imagemagick
     wget
     ddcutil
     ddcutil-service
@@ -215,7 +215,7 @@
     openFirewall = true;
   };
 
-  nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
+  nix.nixPath = ["nixpkgs=${inputs.nixpkgs}"];
 
   # AppImage
   programs.appimage = {

@@ -6,7 +6,10 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     # Stable Packages
-    nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.11";
+
+    # Older NixPkgs
+    nixpkgs-old.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     # User Environment & Dots
     home-manager = {
@@ -64,58 +67,58 @@
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
   };
 
-  outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      nixpkgs-stable,
-      home-manager,
-      nvf,
-      catppuccin,
-      ratbag-git,
-      private,
-      modules,
-      nixpkgs-xr,
-      ...
-    }:
-    let
-      system = "x86_64-linux";
-      nixpkgs-stable = inputs.nixpkgs-stable.legacyPackages.${system};
-    in
-    {
-      nixosConfigurations.nixie = nixpkgs.lib.nixosSystem {
-        #system = "x86_64-linux";
-        inherit system;
+  outputs = inputs @ {
+    self,
+    nixpkgs,
+    nixpkgs-stable,
+    nixpkgs-old,
+    home-manager,
+    nvf,
+    catppuccin,
+    ratbag-git,
+    private,
+    modules,
+    nixpkgs-xr,
+    ...
+  }: let
+    system = "x86_64-linux";
+    nixpkgs-stable = inputs.nixpkgs-stable.legacyPackages.${system};
+    nixpkgs-old = inputs.nixpkgs-old.legacyPackages.${system};
+  in {
+    nixosConfigurations.nixie = nixpkgs.lib.nixosSystem {
+      #system = "x86_64-linux";
+      inherit system;
 
-        specialArgs = {
-          inherit inputs;
-          inherit nixpkgs-stable;
-        };
-
-        modules = [
-          ./configuration.nix
-
-          catppuccin.nixosModules.catppuccin
-          home-manager.nixosModules.home-manager
-          nvf.nixosModules.default
-          nixpkgs-xr.nixosModules.nixpkgs-xr
-
-          {
-            # Inlined home-manager config
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.nixpii = {
-                imports = [
-                  ./home.nix
-                  catppuccin.homeModules.catppuccin
-                ];
-              };
-              extraSpecialArgs = { inherit inputs; };
-              backupFileExtension = "bak";
-            };
-          }
-        ];
+      specialArgs = {
+        inherit inputs;
+        inherit nixpkgs-stable;
+        inherit nixpkgs-old;
       };
+
+      modules = [
+        ./configuration.nix
+
+        catppuccin.nixosModules.catppuccin
+        home-manager.nixosModules.home-manager
+        nvf.nixosModules.default
+        nixpkgs-xr.nixosModules.nixpkgs-xr
+
+        {
+          # Inlined home-manager config
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            users.nixpii = {
+              imports = [
+                ./home.nix
+                catppuccin.homeModules.catppuccin
+              ];
+            };
+            extraSpecialArgs = {inherit inputs;};
+            backupFileExtension = "bak";
+          };
+        }
+      ];
     };
+  };
 }
