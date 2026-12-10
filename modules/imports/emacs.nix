@@ -6,7 +6,7 @@
   ...
 }: let
   cfg = osConfig.nixpii.system;
-  flakePath = "/home/nixpii/.nixos";
+  flakePath = cfg.flakePath;
   flakeHost = "nixie";
   autoStartLsp = true;
 
@@ -187,7 +187,7 @@
     "yaml-ts-mode"
   ];
 in {
-  config = lib.mkIf (cfg.dev.emacs.config == "full") {
+  config = lib.mkIf (cfg.dev.emacs.enable && cfg.dev.emacs.config == "full") {
     programs.emacs = {
       enable = true;
       package =

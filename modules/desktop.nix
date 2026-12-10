@@ -10,7 +10,15 @@ let
 in
 {
   options.nixpii.system.desktop = {
-    plasma6.enable = lib.mkEnableOption "Enable Plasma 6";
+    plasma6.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      example = false;
+
+      description = ''
+        Enable KDE Plasma 6 (enabled by default, next to Niri)
+      '';
+    };
 
     gnome.enable = lib.mkEnableOption "Enable GNOME";
 
@@ -20,7 +28,7 @@ in
       example = true;
 
       description = ''
-        Enable Niri
+        Enable Niri (enabled by default, and the default login session)
       '';
     };
 
@@ -45,7 +53,7 @@ in
         Enable the Noctalia shell for Window Managers
 
         The available options are:
-        nixpkgs - Enables the version located in nixpkgs
+        nixpkg - Enables the version located in nixpkgs
         flake - Enable tracking main from the Noctalia repo via the flake
         disabled (default) - Disabled, does not build noctalia
       '';
@@ -88,7 +96,11 @@ in
         };
       };
 
-      services.displayManager.defaultSession = lib.mkForce "niri";
+      # Niri is the default session. Priority 900 beats the mkDefault (1000)
+      # that desktop modules like Plasma may set, but unlike mkForce it can
+      # still be overridden with a normal definition, e.g.
+      #   services.displayManager.defaultSession = "plasma";
+      services.displayManager.defaultSession = lib.mkOverride 900 "niri";
     })
 
     (lib.mkIf cfg.hyprland.enable {

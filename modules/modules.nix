@@ -1,5 +1,6 @@
 {...}: {
   imports = [
+    ./flake-path.nix
     ./gpu.nix
     ./ai.nix
     ./bootloader.nix

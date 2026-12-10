@@ -20,7 +20,6 @@
     nerd-fonts.fira-code
     nerd-fonts.adwaita-mono
     nerd-fonts.ubuntu-sans
-    noto-fonts-color-emoji
     corefonts
     vista-fonts
     gyre-fonts

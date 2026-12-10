@@ -43,7 +43,10 @@
           "1.1.1.1#one.one.one.one"
           "1.0.0.1#one.one.one.one"
         ];
-        FallbackDNS = ["1.1.1.1#one.one.one.one 1.0.0.1#one.one.one.one"];
+        FallbackDNS = [
+          "1.1.1.1#one.one.one.one"
+          "1.0.0.1#one.one.one.one"
+        ];
         DNSSEC = "yes";
         DNSOverTLS = "yes";
         Domains = "~.";

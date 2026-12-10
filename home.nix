@@ -91,13 +91,12 @@
     shellAliases = {
       # Main Nix things
       rebuild = "nh os switch";
-      test = "nh os test";
+      ntest = "nh os test";
 
       # Garbage collection
       garbage-collect = "nix-collect-garbage -d";
       garbage-weekly = "nix-collect-garbage --delete-older-than 7d";
       optimise = "nix-store --optimise";
-      garbage-collect-all = "nix-collect-garbage -d";
 
       # QoL
       ls = "eza --color=always --group-directories-first --icons --hyperlink --show-symlinks";
@@ -109,7 +108,6 @@
       c = "clear";
       v = "nvim";
       vim = "nvim";
-      emacs = "echo Why?";
     };
 
     oh-my-zsh = {
@@ -118,7 +116,6 @@
       plugins = [
         "aliases"
         "alias-finder"
-        "catimg"
         "colored-man-pages"
         "common-aliases"
         "conda"

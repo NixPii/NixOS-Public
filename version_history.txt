@@ -1,3 +1,47 @@
+T2.5.0 "I'm back from playing GTA 6":
+- The docs have finally been added :D! The placeholder in docs/ is gone, replaced by a full technical reference!
+  ├──README.md ── Index, reading order & a map of every file to its doc
+  ├──The Big Picture
+  │   ├── architecture.md ── Repo layout, config flow & design patterns
+  │   └── flake.md ── Inputs, outputs, specialArgs & the path: inputs
+  ├──The Modules
+  │   ├── options-reference.md ── Every nixpii.system.* option in one place
+  │   └── modules.md ── Deep dive into everything in modules/
+  ├──The System
+  │   ├── system.md ── system/, users/ & theme/
+  │   ├── hosts.md ── nixie, hardware-configuration.nix & hw-test.nix
+  │   ├── packages.md ── programs/, overlays & extra/
+  │   ├── home-manager.md ── home.nix, home/ & the osConfig trick
+  │   └── secrets.md ── How private/ works (and why .gitignore is not encryption)
+  ├──Day to Day
+  │   ├── deployment.md ── Install, rebuild, update & rollback
+  │   ├── development.md ── How to add options, modules & hosts
+  │   └── troubleshooting.md ── When things go boom
+  └─Fixed the README, it now uses the real option paths (nixpii.system.*) instead of the old nixpii.gpu / nixpii.ai ones
+- Moved Steam Millenium to Nixpkgs
+- New Module (flake-path.nix), one place for the flake locations (nh, autoUpgrade, nixd), warns you until you set it
+- KDE Plasma 6 is  now enabled by default. (Niri is still the default session)
+- Niri is no longer forced 
+- Emacs modules fixed, dev.emacs.enable actually does something now
+- Bootloader module
+   ├─ Fixed: exactly one has to be enabled now 
+   └─ GRUB can touch EFI variables 
+- VR Module now turns on nix-ld by itself if nothing else did
+- GPU module default kernel is mkDefault now, so your own kernel choice wins. Legacy NVIDIA pins stay due to limitations
+- smartd is now once again enabled
+- Dev module: Neovim oil-nvim is back so <leader>e works again
+- Zsh aliases changed, test is now nhtest, emacs joke has been removed. (Sorry emacs) 
+- Removed krisp & discord shenanigans.  
+- Removed a few flake inputs (nixpkgs-old, extra-usercfg) 
+- Removed default user from groups: wireshark, docker, they were useless anyway.
+- nginx is not needed, so it was disabled 
+- Warnings now use real option paths instead of legacy paths 
+- DNS now should work without any issues 
+- Removed unused code
+- Deduplicated fonts & aliases
+- Oh boy this is a big update :D 
+
+
 T2.1.5 "Axolotl": 
 - Updated Flake inputs (Zokor -> Axolotl) 
    ├─Yarara is now considered "old" instead of stable
@@ -5,7 +49,7 @@ T2.1.5 "Axolotl":
    └─Check out https://en.wikipedia.org/wiki/NixOS for more information.
 - Secure boot support enabled for VMs 
 - Modified enviroment variables for a specific fix 
-- Added dependency for catimg, it should not work as intended
+- Added dependency for catimg, it should now work as intended
 - Corrected naming convention 
 
 T2.1.0 "eMac-s? Emacs!" 
@@ -162,34 +206,6 @@ V1.5 "The Great Nixodus"
 V1.5.1-Special 
 - Happy Halloween :D 
 
-
-V1.5-1 "Hotfix" 
-- Removed Zen browser from flake
-- Updated flake.lock 
-
-V1.5 "The Great Nixodus"
-
-- Remember when I said T1.4.X wouldn't add new features or modules? That aged well :D
-- Re-done configuration.nix and moved the custom options under nixpii.system
-- GPU, AI, Bootloader and Virtualisation options have new paths now. Please update your private configs accordingly!
-- Added modules/desktop.nix, with options for Plasma 6, GNOME, COSMIC, Niri and Hyprland
-- Added modules/dev.nix, so you can manage your development tools without digging through a thousand files
-- Neovim now has full, minimal and disabled modes. Full is still enabled by default
-- Moved the Neovim config into its own file and disabled its Yazi integration. Standalone Yazi stays enabled
-- Added a Lazygit toggle, enabled by default
-- Made Alcom & Unity optional, both disabled by default. The Alcom option includes Unity Hub and the existing editor wrapper
-- Moved WiVRn and the main VR package configuration into modules/vr.nix. Enable Meta headset support if you need it!
-- VR is disabled by default now. There are still a few VR leftovers outside the module, more cleanup to come
-- Added nixpkgs-xr and updated the flake
-- Removed the temporary xwayland-satellite pin and several stable-package overrides
-- Slimmed down the base nix-ld list from 115 entries to 11. VR adds extra libraries when enabled
-- Removed default Docker and LACT enablement. Docker Compose is still included
-- Removed Thunderbird and CoolerControl enablement
-- Trimmed the default package list, to save on space.
-- Removed the dedicated Steam Gamescope session and its hardcoded DP-2 setting. Gamescope itself stays
-- Renamed the system, program and theme import files to make their purpose clearer
-- Cleaned up duplicate package entries and reworked the testing README
-- Still TODO: Update old option names in the documentation and finish wiring up the Niri toggle, which currently doesn't turn Niri off
 
 T1.5 "The final countdown" 
 - Final preparations for merge to main 

@@ -5,6 +5,7 @@
 }:
 let
   cfg = config.nixpii.system;
+  flakePath = cfg.flakePath;
 in
 {
 
@@ -61,7 +62,7 @@ in
         vim.ui.colorizer.enable = true;
         vim.notify.nvim-notify.enable = true;
         vim.visuals.indent-blankline.enable = true;
-        vim.utility.oil-nvim.enable = false;
+        vim.utility.oil-nvim.enable = true; # <leader>e file explorer
         vim.utility.yazi-nvim.enable = false;
 
         # Additional utility plugins
@@ -97,18 +98,18 @@ in
               settings = {
                 nixd = {
                   nixpkgs = {
-                    expr = ''(builtins.getFlake "/home/nixpii/.nixos").nixosConfigurations.nixie.pkgs'';
+                    expr = ''(builtins.getFlake "${flakePath}").nixosConfigurations.nixie.pkgs'';
                   };
                   options = {
                     main = {
-                      expr = ''let f = builtins.getFlake "/home/nixpii/.nixos"; n = f.nixosConfigurations.nixie.options; h = n.home-manager.users.type.getSubOptions []; in f.nixosConfigurations.nixie.pkgs.lib.recursiveUpdateUntil (_: l: r: (l._type or null) == "option" || (r._type or null) == "option") n h'';
+                      expr = ''let f = builtins.getFlake "${flakePath}"; n = f.nixosConfigurations.nixie.options; h = n.home-manager.users.type.getSubOptions []; in f.nixosConfigurations.nixie.pkgs.lib.recursiveUpdateUntil (_: l: r: (l._type or null) == "option" || (r._type or null) == "option") n h'';
                     };
 
                     #nixos = {
-                    #  expr = ''builtins.removeAttrs (builtins.getFlake "/home/nixpii/.nixos").nixosConfigurations.nixie.options [ "catppuccin" ]''; # ''(builtins.getFlake "/home/nixpii/.nixos").nixosConfigurations.nixie.options'';
+                    #  expr = ''builtins.removeAttrs (builtins.getFlake "${flakePath}").nixosConfigurations.nixie.options [ "catppuccin" ]''; # ''(builtins.getFlake "${flakePath}").nixosConfigurations.nixie.options'';
                     #};
                     #home-manager = {
-                    #  expr = ''(builtins.getFlake "/home/nixpii/.nixos").nixosConfigurations.nixie.options.home-manager.users.type.getSubOptions []''; # ''(builtins.getFlake "/home/nixpii/.nixos").nixosConfigurations.nixie.options.home-manager.users.type.getSubOptions []'';
+                    #  expr = ''(builtins.getFlake "${flakePath}").nixosConfigurations.nixie.options.home-manager.users.type.getSubOptions []''; # ''(builtins.getFlake "${flakePath}").nixosConfigurations.nixie.options.home-manager.users.type.getSubOptions []'';
                   };
                 };
               };

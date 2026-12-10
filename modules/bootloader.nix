@@ -42,12 +42,8 @@ in
     {
       assertions = [
         {
-          assertion = enabledBootloadersCount < 2; # Check if Bootloader count is < 2 and throw expection
-          message = "You can only enable one bootloader option at a time (grub_minimal, limine, grub_full, or systemd-boot).";
-        }
-        {
-          assertion = !(cfg.grub_minimal.enable && cfg.grub_full.enable); # Check if both GRUB options are enabled and throw expection
-          message = "Grub Minimal and Grub Full cannot be both enabled at the same time, we recommend using Grub Full instead";
+          assertion = enabledBootloadersCount == 1; # Exactly one bootloader, not zero, not two
+          message = "Enable exactly one bootloader option (grub_minimal, grub_full, limine or systemd-boot). Currently enabled: ${toString enabledBootloadersCount}.";
         }
         {
           assertion = !(cfg.grub_enable_os_prober.enable && cfg.limine.enable); # Check if both os-prober and Limine are enabled and throw expection
@@ -56,18 +52,6 @@ in
         {
           assertion = !(cfg.grub_enable_os_prober.enable && cfg.systemd-boot.enable); # Check if both os-prober and systemd-boot are enabled and throw expection
           message = "Nice try, but os-prober can't be enabled when systemd-boot is enabled, it is strictly a Grub option.";
-        }
-        {
-          assertion = !(cfg.grub_minimal.enable && cfg.systemd-boot.enable); # Check if both grub_minimal and systemd-boot are enabled and throw expection
-          message = "GRUB and Systemd-boot cannot be both enabled";
-        }
-        {
-          assertion = !(cfg.grub_full.enable && cfg.systemd-boot.enable); # Check if both grub_full and systemd-boot are enabled and throw expection
-          message = "GRUB and Systemd-boot cannot be both enabled";
-        }
-        {
-          assertion = !(cfg.limine.enable && cfg.systemd-boot.enable); # Check if both limine and systemd-boot are enabled and throw expection
-          message = "Limine and Systemd-boot cannot be both enabled";
         }
       ];
     }
@@ -81,6 +65,7 @@ in
         copyKernels = true;
         memtest86.enable = false;
       };
+      boot.loader.efi.canTouchEfiVariables = true;
     })
 
     (lib.mkIf cfg.grub_full.enable {
@@ -92,6 +77,7 @@ in
           copyKernels = true;
           memtest86.enable = true;
         };
+        loader.efi.canTouchEfiVariables = true;
         loader.limine.enable = false;
         kernelParams = [
           "drm.panic_screen=qr_code"

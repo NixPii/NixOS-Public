@@ -3,8 +3,7 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.nixpii.system.hardware.gpu;
 
   # ---------------------------------------------------------------------------
@@ -27,14 +26,14 @@ let
     #   - systems where the normal kernel/Mesa defaults are sufficient
     # -------------------------------------------------------------------------
 
-    generic = { };
+    generic = {};
 
     # -------------------------------------------------------------------------
     # AMD
     # -------------------------------------------------------------------------
 
     amd = {
-      services.xserver.videoDrivers = [ "amdgpu" ];
+      services.xserver.videoDrivers = ["amdgpu"];
 
       hardware.amdgpu = {
         opencl.enable = true;
@@ -51,7 +50,7 @@ let
     # -------------------------------------------------------------------------
 
     nvidia = {
-      services.xserver.videoDrivers = [ "nvidia" ];
+      services.xserver.videoDrivers = ["nvidia"];
 
       hardware.nvidia = {
         modesetting.enable = true;
@@ -71,7 +70,7 @@ let
     # -------------------------------------------------------------------------
 
     nvidia-10series = {
-      services.xserver.videoDrivers = [ "nvidia" ];
+      services.xserver.videoDrivers = ["nvidia"];
 
       boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
 
@@ -93,7 +92,7 @@ let
     # -------------------------------------------------------------------------
 
     nvidia-legacy = {
-      services.xserver.videoDrivers = [ "nvidia" ];
+      services.xserver.videoDrivers = ["nvidia"];
 
       boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_6;
 
@@ -113,13 +112,12 @@ let
     # -------------------------------------------------------------------------
 
     nouveau = {
-      services.xserver.videoDrivers = [ "nouveau" ];
+      services.xserver.videoDrivers = ["nouveau"];
 
       boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
     };
   };
-in
-{
+in {
   # ===========================================================================
   # Options
   # ===========================================================================
@@ -220,10 +218,11 @@ in
       };
 
       hardware.enableRedistributableFirmware = true;
-      hardware.firmware = [ pkgs.linux-firmware ];
+      hardware.firmware = [pkgs.linux-firmware];
 
-      # Normal/default kernel unless a profile overrides it.
-      boot.kernelPackages = lib.mkOverride 60 pkgs.linuxPackages;
+      # Normal/default kernel. mkDefault, so any normal boot.kernelPackages
+      # (hardware config, private modules) wins. Legacy profiles use mkForce.
+      boot.kernelPackages = lib.mkDefault pkgs.linuxPackages;
     }
 
     # =========================================================================
@@ -241,19 +240,18 @@ in
 
           For a normal installation, choose the profile matching your GPU:
 
-            nixpii.gpu.profile = "generic";
-            nixpii.gpu.profile = "amd";
-            nixpii.gpu.profile = "nvidia";
-            nixpii.gpu.profile = "nvidia-10series";
-            nixpii.gpu.profile = "nvidia-legacy";
-            nixpii.gpu.profile = "nouveau";
+            nixpii.system.hardware.gpu.profile = "generic";
+            nixpii.system.hardware.gpu.profile = "amd";
+            nixpii.system.hardware.gpu.profile = "nvidia";
+            nixpii.system.hardware.gpu.profile = "nvidia-10series";
+            nixpii.system.hardware.gpu.profile = "nvidia-legacy";
+            nixpii.system.hardware.gpu.profile = "nouveau";
 
           "generic" is recommended for VMs and testing.
 
           If you intentionally want all GPU variants available as boot
           specialisations, use:
-
-            nixpii.gpu.specialisations.enable = true;
+            nixpii.system.hardware.gpu.specialisations.enable = true;
         ''
       ];
     })
@@ -272,8 +270,8 @@ in
           size, build time, and disk usage.
 
           Normal installations should usually select one GPU profile instead:
+            nixpii.system.hardware.gpu.profile = "...";
 
-            nixpii.gpu.profile = "...";
         ''
       ];
     })
@@ -285,7 +283,7 @@ in
     (lib.mkIf (cfg.specialisations.enable && cfg.profile != null) {
       warnings = [
         ''
-          Both nixpii.gpu.profile and nixpii.gpu.specialisations.enable
+          Both nixpii.system.hardware.gpu.profile and nixpii.system.hardware.gpu.specialisations.enable
           are configured.
 
           The selected GPU profile is ignored while universal GPU
@@ -293,7 +291,7 @@ in
 
           For a normal single-GPU installation, disable:
 
-            nixpii.gpu.specialisations.enable = false;
+            nixpii.system.hardware.gpu.specialisations.enable = false;
         ''
       ];
     })
@@ -316,7 +314,7 @@ in
 
           For example, modern NVIDIA GPUs based on Turing or newer should use:
 
-          nixpii.gpu.profile = "nvidia";
+          nixpii.system.hardware.gpu.profile = "nvidia";
 
         ''
       ];
@@ -339,8 +337,9 @@ in
     (lib.mkIf (!cfg.specialisations.enable && cfg.profile == "nvidia") profiles.nvidia)
 
     (lib.mkIf (
-      !cfg.specialisations.enable && cfg.profile == "nvidia-10series"
-    ) profiles.nvidia-10series)
+        !cfg.specialisations.enable && cfg.profile == "nvidia-10series"
+      )
+      profiles.nvidia-10series)
 
     (lib.mkIf (!cfg.specialisations.enable && cfg.profile == "nvidia-legacy") profiles.nvidia-legacy)
 
@@ -373,9 +372,9 @@ in
               profiles.nvidia
 
               {
-                system.nixos.tags = [ "NVIDIA-Open" ];
+                system.nixos.tags = ["NVIDIA-Open"];
 
-                services.xserver.videoDrivers = lib.mkForce [ "nvidia" ];
+                services.xserver.videoDrivers = lib.mkForce ["nvidia"];
 
                 hardware.amdgpu = {
                   opencl.enable = lib.mkForce false;
@@ -394,9 +393,9 @@ in
               profiles.nvidia-10series
 
               {
-                system.nixos.tags = [ "NVIDIA-10Series" ];
+                system.nixos.tags = ["NVIDIA-10Series"];
 
-                services.xserver.videoDrivers = lib.mkForce [ "nvidia" ];
+                services.xserver.videoDrivers = lib.mkForce ["nvidia"];
 
                 hardware.amdgpu = {
                   opencl.enable = lib.mkForce false;
@@ -415,9 +414,9 @@ in
               profiles.nvidia-legacy
 
               {
-                system.nixos.tags = [ "NVIDIA-Legacy" ];
+                system.nixos.tags = ["NVIDIA-Legacy"];
 
-                services.xserver.videoDrivers = lib.mkForce [ "nvidia" ];
+                services.xserver.videoDrivers = lib.mkForce ["nvidia"];
 
                 hardware.amdgpu = {
                   opencl.enable = lib.mkForce false;
@@ -436,9 +435,9 @@ in
               profiles.nouveau
 
               {
-                system.nixos.tags = [ "NVIDIA-Fallback" ];
+                system.nixos.tags = ["NVIDIA-Fallback"];
 
-                services.xserver.videoDrivers = lib.mkForce [ "nouveau" ];
+                services.xserver.videoDrivers = lib.mkForce ["nouveau"];
 
                 hardware.amdgpu = {
                   opencl.enable = lib.mkForce false;

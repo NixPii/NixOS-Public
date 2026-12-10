@@ -1,4 +1,4 @@
-# home/catppuccin.nix
+# home/theming.nix
 {pkgs, ...}: let
   catppuccinGtk = pkgs.catppuccin-gtk.override {
     variant = "macchiato";
@@ -6,20 +6,9 @@
     size = "standard";
   };
 
-  catppuccinGtkBlue = pkgs.catppuccin-gtk.override {
-    variant = "macchiato";
-    accents = ["blue"];
-    size = "standard";
-  };
-
   catppuccinIcons = pkgs.catppuccin-papirus-folders.override {
     flavor = "macchiato";
     accent = "mauve";
-  };
-
-  colloidIcons = pkgs.colloid-icon-theme.override {
-    schemeVariants = ["catppuccin"];
-    colorVariants = ["purple"];
   };
 
   commonGtkSettings = {
@@ -88,11 +77,7 @@ in {
       name = "Papirus-Dark";
     };
 
-    cursorTheme = {
-      package = pkgs.catppuccin-cursors.frappeBlue;
-      name = "Catppuccin-Frappe-Blue-Cursors";
-      size = 24;
-    };
+    # Cursor: set by home.pointerCursor (Bibata-Modern-Ice) in home.nix, GTK included.
 
     font = {
       package = pkgs.noto-fonts;

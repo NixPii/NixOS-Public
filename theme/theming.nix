@@ -5,7 +5,7 @@
   # Global Theming
   catppuccin = {
     enable = false;
-    autoEnable = "catppuccin.disable";
+    autoEnable = false;
     flavor = "macchiato";
   };
 }

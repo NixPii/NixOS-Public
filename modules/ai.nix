@@ -153,9 +153,9 @@ in
         {
           warnings = [
             ''
-              nixpii.ai.rocm options are configured, but:
+              nixpii.system.dev.ai.rocm options are configured, but:
 
-                nixpii.ai.acceleration = "${cfg.acceleration}";
+                nixpii.system.dev.ai.acceleration = "${cfg.acceleration}";
 
               The ROCm-specific settings will therefore have no effect.
             ''

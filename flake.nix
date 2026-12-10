@@ -8,9 +8,6 @@
     # Stable Packages
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.11";
 
-    # Older NixPkgs
-    nixpkgs-old.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-
     # User Environment & Dots
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -37,11 +34,6 @@
     # catppuccin
     catppuccin.url = "github:catppuccin/nix";
 
-    # Steam Customization
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix"; # Wiki
-    };
-
     #  Piper-Git and Libratbag-Git (Own repo)
     ratbag-git = {
       url = "git+https://codeberg.org/NixPii/piper-git-nix";
@@ -58,11 +50,6 @@
       flake = false;
     };
 
-    extra-usrcfg = {
-      url = "path:./extra";
-      flake = false;
-    };
-
     # Todo: Redo the whole VR workflow, so the user does not compile the whole VR stack, for no reason
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
   };
@@ -71,7 +58,6 @@
     self,
     nixpkgs,
     nixpkgs-stable,
-    nixpkgs-old,
     home-manager,
     nvf,
     catppuccin,
@@ -83,7 +69,6 @@
   }: let
     system = "x86_64-linux";
     nixpkgs-stable = inputs.nixpkgs-stable.legacyPackages.${system};
-    nixpkgs-old = inputs.nixpkgs-old.legacyPackages.${system};
   in {
     nixosConfigurations.nixie = nixpkgs.lib.nixosSystem {
       #system = "x86_64-linux";
@@ -92,7 +77,6 @@
       specialArgs = {
         inherit inputs;
         inherit nixpkgs-stable;
-        inherit nixpkgs-old;
       };
 
       modules = [

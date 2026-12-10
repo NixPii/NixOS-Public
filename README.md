@@ -167,37 +167,37 @@ nouveau
 For example:
 
 ```nix
-nixpii.gpu.profile = "amd";
+nixpii.system.hardware.gpu.profile = "amd";
 ```
 
 or:
 
 ```nix
-nixpii.gpu.profile = "nvidia";
+nixpii.system.hardware.gpu.profile = "nvidia";
 ```
 
 For GTX 10-series / Pascal hardware:
 
 ```nix
-nixpii.gpu.profile = "nvidia-10series";
+nixpii.system.hardware.gpu.profile = "nvidia-10series";
 ```
 
 For older supported NVIDIA hardware:
 
 ```nix
-nixpii.gpu.profile = "nvidia-legacy";
+nixpii.system.hardware.gpu.profile = "nvidia-legacy";
 ```
 
 For Nouveau:
 
 ```nix
-nixpii.gpu.profile = "nouveau";
+nixpii.system.hardware.gpu.profile = "nouveau";
 ```
 
 For VM and hardware-neutral testing:
 
 ```nix
-nixpii.gpu.profile = "generic";
+nixpii.system.hardware.gpu.profile = "generic";
 ```
 
 GPU choice is configuration, not branch choice.
@@ -207,7 +207,7 @@ GPU choice is configuration, not branch choice.
 An optional multi-GPU specialisation mode is also available:
 
 ```nix
-nixpii.gpu.specialisations.enable = true;
+nixpii.system.hardware.gpu.specialisations.enable = true;
 ```
 
 > [!WARNING]
@@ -225,7 +225,7 @@ AI configuration is handled separately from the GPU profile.
 For example:
 
 ```nix
-nixpii.ai = {
+nixpii.system.dev.ai = {
   enable = true;
   acceleration = "cpu";
 };
@@ -234,7 +234,7 @@ nixpii.ai = {
 ROCm:
 
 ```nix
-nixpii.ai = {
+nixpii.system.dev.ai = {
   enable = true;
   acceleration = "rocm";
 };
@@ -243,7 +243,7 @@ nixpii.ai = {
 CUDA:
 
 ```nix
-nixpii.ai = {
+nixpii.system.dev.ai = {
   enable = true;
   acceleration = "cuda";
 };
@@ -252,7 +252,7 @@ nixpii.ai = {
 For lightweight testing:
 
 ```nix
-nixpii.ai.enable = false;
+nixpii.system.dev.ai.enable = false;
 ```
 
 Because this is the testing branch, AI-related options and implementation
@@ -317,13 +317,13 @@ result/bin/
 The VM should normally use:
 
 ```nix
-nixpii.gpu.profile = "generic";
+nixpii.system.hardware.gpu.profile = "generic";
 ```
 
 and may disable heavyweight features such as AI tooling:
 
 ```nix
-nixpii.ai.enable = false;
+nixpii.system.dev.ai.enable = false;
 ```
 
 The VM is intended to answer:

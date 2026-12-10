@@ -8,6 +8,14 @@
 }: {
   nixpii.system = {
     # ============================================================
+    # FLAKE LOCATION
+    # ============================================================
+
+    # Where this flake is checked out. Used by nh, system.autoUpgrade and nixd.
+    # Unset = /home/nixpii/NixOS-Public plus a warning asking you to set it.
+    # flakePath = "/home/nixpii/NixOS-Public";
+
+    # ============================================================
     # DEVELOPMENT TOOLS
     # ============================================================
 

@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -80,7 +81,7 @@ in {
   # Auto updates
   system.autoUpgrade.enable = true;
   system.autoUpgrade.dates = "weekly";
-  system.autoUpgrade.flake = "/home/nixpii/NixOS-Public#nixie";
+  system.autoUpgrade.flake = "${config.nixpii.system.flakePath}#nixie";
 
   # SWAP
   zramSwap = {

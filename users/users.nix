@@ -8,10 +8,8 @@
     group = "nixpii";
     extraGroups = [
       "wheel"
-      "wireshark"
       "kvm"
       "libvirt"
-      "docker"
       "dialout"
       "libvirtd"
       "ydotool"

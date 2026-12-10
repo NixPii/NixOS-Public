@@ -39,15 +39,22 @@ in {
           type = lib.types.nullOr (
             lib.types.enum [
               "full"
-              "minimal"
             ]
           );
           example = "full";
           default = null;
 
           description = ''
-            https://gist.github.com/NicholasLYang/bbe399ce49aa05ec0c225884e87c4efd
-            TODO: Actually write stuff here 
+            Which bundled Emacs configuration to use (needs dev.emacs.enable).
+
+            full
+              The IDE-style config from modules/imports/emacs.nix
+              (eglot LSP, tree-sitter, vertico/consult, magit, ...).
+
+            null
+              No Emacs configuration is installed.
+
+            Reference: https://gist.github.com/NicholasLYang/bbe399ce49aa05ec0c225884e87c4efd
           '';
         };
         gui = lib.mkOption {
@@ -73,6 +80,17 @@ in {
         }
       ];
     }
+
+    (lib.mkIf (!cfg.dev.emacs.enable && cfg.dev.emacs.config != null) {
+      warnings = [
+        ''
+          nixpii.system.dev.emacs.config is set to "${cfg.dev.emacs.config}", but
+          nixpii.system.dev.emacs.enable is false, so Emacs is not installed.
+
+          Set nixpii.system.dev.emacs.enable = true; to use it.
+        ''
+      ];
+    })
 
     (lib.mkIf (cfg.dev.nvim == null) {
       programs.neovim.enable = false;

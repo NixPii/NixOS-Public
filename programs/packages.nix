@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   inputs,
   ...
@@ -9,7 +10,7 @@
     enable = true;
     clean.enable = false;
     clean.extraArgs = "--keep-since 4d --keep 3";
-    flake = "/home/nixpii/NixOS-Public"; # sets NH_OS_FLAKE variable for you, this config assumes it's in your home
+    flake = config.nixpii.system.flakePath; # sets NH_OS_FLAKE, change it via nixpii.system.flakePath
   };
 
   # File Manager
@@ -29,6 +30,7 @@
 
   environment.systemPackages = with pkgs; [
     imagemagick
+    #catimg
     wget
     ddcutil
     ddcutil-service

@@ -12,7 +12,7 @@
   };
   security.rtkit.enable = true;
   services.openssh.enable = true;
-  services.smartd.enable = false;
+  services.smartd.enable = true;
   services.flatpak.enable = true;
   services.blueman.enable = true;
   security.polkit.enable = true;
@@ -94,9 +94,6 @@
     nssmdns6 = false;
     openFirewall = true;
   };
-
-  # Matrix web  server
-  services.nginx.enable = true;
 
   # Automation
   programs.ydotool.enable = true;

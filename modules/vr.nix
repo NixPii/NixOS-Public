@@ -30,6 +30,9 @@ in {
         pkgs.slimevr
       ];
 
+      # Adds to an existing nix-ld setup (the library lists merge).
+      # If nothing else enabled nix-ld, VR turns it on with just these libraries.
+      programs.nix-ld.enable = lib.mkDefault true;
       programs.nix-ld.libraries = with pkgs; [
         # General runtime / common foreign binary deps
         stdenv.cc.cc
