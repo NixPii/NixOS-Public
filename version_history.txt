@@ -1,3 +1,11 @@
+T2.5.5 "The Niri update" 
+- TODO: Come up with better names 
+- Added Niri flake for the upcoming Discord Phoenix switch 
+- Modified modules/desktop.nix
+  ├─ Added more toggles to Niri 
+  └─ Now supports as mentioned above epireyn's niri-flake 
+
+
 T2.5.0 "I'm back from playing GTA 6":
 - The docs have finally been added :D! The placeholder in docs/ is gone, replaced by a full technical reference!
   ├──README.md ── Index, reading order & a map of every file to its doc

@@ -25,6 +25,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Niri flake
+    niri = {
+      url = "github:epireyn/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Spotify Customization
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -65,6 +71,7 @@
     private,
     modules,
     nixpkgs-xr,
+    niri,
     ...
   }: let
     system = "x86_64-linux";

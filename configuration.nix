@@ -65,7 +65,13 @@
       cosmic.enable = false; # COSMIC
 
       # Wayland compositors
-      niri.enable = true; # Niri scrolling compositor
+      niri = {
+        # Niri scrolling compositor, this config is mainly focused around it.
+        enable = true; # Enable Niri
+        useflake = true; # Use niri-epireyn flake
+        unstable = false; # Use Niri unstable
+        use-cachix = true; # Use the cached binary, or build it yourself
+      };
       hyprland.enable = false; # Hyprland compositor
 
       noctalia = "disabled";
